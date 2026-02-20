@@ -1,0 +1,162 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+const WEBHOOK_URL = 'https://n8n.srv999320.hstgr.cloud/webhook/2961b069-68ef-44d2-ab70-9e01d1a8599c'
+
+export default function NewsletterModal({ open, onOpenChange }) {
+  const [success, setSuccess] = useState(false)
+  const [form, setForm] = useState({ vorname: '', email: '', datenschutz: false })
+  const [errors, setErrors] = useState({})
+  const [loading, setLoading] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!success || !open) return
+    const t = setTimeout(() => {
+      onOpenChange(false)
+      setSuccess(false)
+      setForm({ vorname: '', email: '', datenschutz: false })
+      setErrors({})
+      navigate('/community')
+    }, 2000)
+    return () => clearTimeout(t)
+  }, [success, open, onOpenChange, navigate])
+
+  const validate = () => {
+    const e = {}
+    if (!form.vorname.trim()) e.vorname = 'Bitte Vornamen angeben.'
+    if (!form.email.trim()) e.email = 'Bitte E-Mail angeben.'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Bitte gültige E-Mail angeben.'
+    if (!form.datenschutz) e.datenschutz = 'Bitte Datenschutz akzeptieren.'
+    setErrors(e)
+    return Object.keys(e).length === 0
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setSubmitError(null)
+    if (!validate()) return
+    setLoading(true)
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          vorname: form.vorname.trim(),
+          email: form.email.trim(),
+          datenschutz: form.datenschutz,
+        }),
+      })
+      if (!res.ok) throw new Error('Fehler beim Senden')
+      setSuccess(true)
+    } catch (err) {
+      setSubmitError('Anmeldung fehlgeschlagen. Bitte später erneut versuchen.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleDone = () => {
+    onOpenChange(false)
+    setSuccess(false)
+    setForm({ vorname: '', email: '', datenschutz: false })
+    setErrors({})
+    navigate('/community')
+  }
+
+  const closeModal = () => {
+    if (!success) onOpenChange(false)
+  }
+
+  if (!open) return null
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-modal-in"
+      onClick={closeModal}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={success ? 'success-title' : 'newsletter-title'}
+    >
+      <div
+        className="relative bg-white rounded-3xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto animate-modal-content border border-neutral-100"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {!success ? (
+          <>
+            <div className="h-1.5 rounded-t-3xl bg-gradient-to-r from-[#09218b] via-[#5170ff] to-[#5170ff]" aria-hidden="true" />
+            <div className="p-10 md:p-14">
+              <p className="text-[#5170ff] font-semibold text-sm uppercase tracking-wider mb-3">Bleib auf der Reise</p>
+              <h3 id="newsletter-title" className="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-3">Newsletter anmelden</h3>
+              <p className="text-lg text-neutral-600 mb-10 max-w-md">KI als Business-Multiplikator – Insights, Hebel, kein Spam. Einmal anmelden, dabei bleiben.</p>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="newsletter-vorname" className="block text-sm font-semibold text-neutral-800 mb-2">Vorname *</label>
+                  <input
+                    id="newsletter-vorname"
+                    type="text"
+                    value={form.vorname}
+                    onChange={(e) => setForm((f) => ({ ...f, vorname: e.target.value }))}
+                    className="w-full px-5 py-4 rounded-xl border-2 border-neutral-200 focus:border-[#5170ff] focus:ring-4 focus:ring-[#5170ff]/15 outline-none transition text-base"
+                    placeholder="Max"
+                  />
+                  {errors.vorname && <p className="mt-1.5 text-sm text-[#e85c4a]">{errors.vorname}</p>}
+                </div>
+                <div>
+                  <label htmlFor="newsletter-email" className="block text-sm font-semibold text-neutral-800 mb-2">E-Mail *</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                    className="w-full px-5 py-4 rounded-xl border-2 border-neutral-200 focus:border-[#5170ff] focus:ring-4 focus:ring-[#5170ff]/15 outline-none transition text-base"
+                    placeholder="max@beispiel.de"
+                  />
+                  {errors.email && <p className="mt-1.5 text-sm text-[#e85c4a]">{errors.email}</p>}
+                </div>
+                <div>
+                  <label className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.datenschutz}
+                      onChange={(e) => setForm((f) => ({ ...f, datenschutz: e.target.checked }))}
+                      className="mt-1 rounded border-neutral-300 accent-[#5170ff] focus:ring-[#5170ff] focus:ring-2 w-5 h-5"
+                    />
+                    <span className="text-sm text-neutral-600 leading-relaxed">
+                      Ich habe die <a href="/datenschutz" className="text-[#5170ff] font-medium underline underline-offset-2 hover:no-underline">Datenschutzerklärung</a> gelesen und akzeptiere sie. *
+                    </span>
+                  </label>
+                  {errors.datenschutz && <p className="mt-1.5 text-sm text-[#e85c4a]">{errors.datenschutz}</p>}
+                </div>
+                {submitError && <p className="text-sm text-[#e85c4a] bg-[#e85c4a]/10 px-4 py-3 rounded-xl">{submitError}</p>}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#5170ff] hover:bg-[#3d5ae8] disabled:opacity-70 disabled:pointer-events-none text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 shadow-lg shadow-[#5170ff]/25 hover:shadow-[#5170ff]/35 hover:scale-[1.01] active:scale-[0.99] text-base"
+                >
+                  {loading ? 'Wird gesendet…' : 'Jetzt anmelden'}
+                </button>
+              </form>
+            </div>
+          </>
+        ) : (
+          <div className="p-12 md:p-16 text-center">
+            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-[#5170ff]/10 mb-8 animate-success-icon">
+              <svg className="w-12 h-12 text-[#5170ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+            </div>
+            <h3 id="success-title" className="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-4">Du bist dabei.</h3>
+            <p className="text-lg text-neutral-600 mb-10 max-w-sm mx-auto">Du bist jetzt auf der Reise – wir melden uns bei dir.</p>
+            <button
+              type="button"
+              onClick={handleDone}
+              className="inline-flex items-center justify-center bg-[#09218b] hover:bg-[#0a1a6e] text-white font-semibold px-10 py-4 rounded-full transition-colors text-base"
+            >
+              Done
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,7 @@
+# Lokale / temporäre Ordner nicht deployen
+TEMP
+scripts
+*.log
+.DS_Store
+.env.local
+.env.*.local

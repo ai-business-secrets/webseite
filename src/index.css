@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5170ff;
+  --color-primary-hover: #3d5ae8;
+  --color-secondary-dark: #09218b;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Halftone-Punktmuster */
+.hero-dots {
+  background-image: radial-gradient(circle at center, rgba(9, 33, 139, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Dezente Animationen */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-8px); }
+}
+
+@keyframes line-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+.animate-delay-1 { animation-delay: 0.15s; }
+.animate-delay-2 { animation-delay: 0.3s; }
+.animate-delay-3 { animation-delay: 0.45s; }
+.animate-delay-4 { animation-delay: 0.6s; }
+.animate-delay-5 { animation-delay: 0.75s; }
+.animate-delay-6 { animation-delay: 0.9s; }
+
+/* Page Loader */
+@keyframes loader-ring {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes loader-bar {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+.loader-ring {
+  animation: loader-ring 1.2s linear infinite;
+}
+
+.loader-ring-delay {
+  animation-delay: -0.6s;
+}
+
+.loader-ring-slow {
+  animation-duration: 1.8s;
+  animation-delay: -0.9s;
+}
+
+.loader-logo {
+  animation: loader-logo 0.8s ease-out forwards;
+}
+
+.loader-bar {
+  animation: loader-bar 1.4s ease-in-out infinite;
+  width: 40%;
+}
+
+/* Hero Hintergrund – Bewegung */
+@keyframes hero-drift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2%, -1%); }
+  50% { transform: translate(-1%, 2%); }
+  75% { transform: translate(1%, 1%); }
+}
+
+@keyframes hero-blob-float {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+@keyframes hero-lines-drift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  33% { transform: translateX(1%) translateY(-0.5%); }
+  66% { transform: translateX(-0.5%) translateY(1%); }
+}
+
+.hero-dots-move {
+  animation: hero-drift 20s ease-in-out infinite;
+}
+
+.hero-svg-move {
+  animation: hero-lines-drift 15s ease-in-out infinite;
+}
+
+.hero-blob-move {
+  animation: hero-blob-float 8s ease-in-out infinite;
+}
+
+/* Newsletter Modal */
+@keyframes modal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes success-icon {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.25s ease-out forwards;
+}
+
+.animate-modal-content {
+  animation: modal-content-in 0.35s ease-out forwards;
+}
+
+.animate-success-icon {
+  animation: success-icon 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Fullscreen Mobile Menu */
+@keyframes menu-bg-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes menu-link-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-menu-open {
+  animation: menu-bg-in 0.35s ease-out forwards;
+}
+
+.mobile-menu-link {
+  animation: menu-link-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.mobile-menu-link-1 { animation-delay: 0.08s; }
+.mobile-menu-link-2 { animation-delay: 0.14s; }
+.mobile-menu-link-3 { animation-delay: 0.2s; }
+.mobile-menu-link-4 { animation-delay: 0.26s; }
+.mobile-menu-link-5 { animation-delay: 0.32s; }
+
+/* Chat-FAB: dezenter Puls */
+@keyframes chat-fab-glow {
+  0%, 100% { box-shadow: 0 12px 40px -8px rgba(81, 112, 255, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1) inset; }
+  50% { box-shadow: 0 14px 48px -6px rgba(81, 112, 255, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1) inset; }
+}
+
+.chat-fab-glow {
+  animation: chat-fab-glow 2.5s ease-in-out infinite;
+}
+
+/* Chat: einheitliche Schrift für Nachrichten */
+.chat-message {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* KI-Reise: Film / 3D */
+
+/* Partikel – langsam schwebend, leichter Drift */
+@keyframes journey-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translate(8px, -20px) scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-5px, -40px) scale(0.95);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate(12px, -60px) scale(1.05);
+    opacity: 0.45;
+  }
+}
+
+.journey-particle {
+  animation: journey-particle 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Reinzoomen: Bildschirm kommt auf uns zu (Raumschiff-Feel) */
+@keyframes journey-bg-zoom-in {
+  to {
+    transform: scale(1.35);
+  }
+}
+
+.journey-bg-zoom-in {
+  animation: journey-bg-zoom-in 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Aktueller Inhalt: wir fliegen durch ihn durch (wird groß und verschwindet) */
+@keyframes journey-zoom-through {
+  to {
+    opacity: 0;
+    transform: scale(1.5) translateZ(80px);
+  }
+}
+
+.journey-zoom-through {
+  animation: journey-zoom-through 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.journey-content-3d {
+  perspective: 1200px;
+}
+
+/* Ankunft: Text von links/rechts/vorne wie bei Raumschiff-Ankunft */
+@keyframes journey-arrive-left {
+  from {
+    opacity: 0;
+    transform: translateX(-140px) translateZ(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+@keyframes journey-arrive-right {
+  from {
+    opacity: 0;
+    transform: translateX(140px) translateZ(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+@keyframes journey-arrive-front {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateZ(-120px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+@keyframes journey-arrive-label {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.journey-label {
+  animation: journey-arrive-label 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.journey-title-arrive {
+  animation: journey-arrive-left 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.journey-subtitle-arrive {
+  animation: journey-arrive-right 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.journey-buttons-arrive {
+  animation: journey-arrive-front 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+/* Gesamtes Overlay ausblenden beim Schließen */
+@keyframes journey-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+.journey-exit {
+  animation: journey-exit 0.8s ease-out forwards;
+}
